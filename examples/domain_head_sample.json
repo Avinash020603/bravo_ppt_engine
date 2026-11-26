@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "report_title": "BRAVO Domain Review",
+    "period": {
+      "type": "financial_quarter",
+      "financial_year": "2026-27",
+      "quarter": "Q2",
+      "start_date": "2026-07-01",
+      "end_date": "2026-09-30",
+      "is_closed": true,
+      "data_through": "2026-09-30"
+    },
+    "generated_at": "2026-10-06T10:45:00+05:30",
+    "confidentiality": "Confidential — Internal Use Only",
+    "data_label": "Synthetic sample data — not real company performance"
+  },
+  "presentation": {
+    "audience": "domain_head",
+    "slide_count": 9,
+    "theme": "premium_consulting",
+    "include_appendix": false
+  },
+  "scope": {
+    "level": "domain",
+    "domain_id": "dom-a",
+    "domain_name": "Domain Alpha",
+    "scope_label": "Domain Alpha"
+  },
+  "summary": {
+    "total_bravos": 1104,
+    "qoq_change_pct": 9.4,
+    "yoy_change_pct": 21.7,
+    "unique_givers": 342,
+    "unique_recipients": 498,
+    "bravos_given": 812,
+    "bravos_received": 798,
+    "previous_period_label": "Q1 FY 2026–27",
+    "previous_period_start": "2026-04-01",
+    "previous_period_end": "2026-06-30",
+    "previous_period_total": 1009,
+    "prior_year_period_label": "Q2 FY 2025–26",
+    "prior_year_period_start": "2025-07-01",
+    "prior_year_period_end": "2025-09-30",
+    "prior_year_period_total": 907,
+    "quarter_rank": 1,
+    "quarters_in_history": 6,
+    "rank_scope_label": "of 6 financial quarters on record for this domain"
+  },
+  "trend": {
+    "monthly": [
+      {"period": "2025-09", "label": "Sep 25", "total_bravos": 305, "is_complete": true},
+      {"period": "2025-10", "label": "Oct 25", "total_bravos": 318, "is_complete": true},
+      {"period": "2025-11", "label": "Nov 25", "total_bravos": 334, "is_complete": true},
+      {"period": "2025-12", "label": "Dec 25", "total_bravos": 303, "is_complete": true},
+      {"period": "2026-01", "label": "Jan 26", "total_bravos": 328, "is_complete": true},
+      {"period": "2026-02", "label": "Feb 26", "total_bravos": 341, "is_complete": true},
+      {"period": "2026-03", "label": "Mar 26", "total_bravos": 363, "is_complete": true},
+      {"period": "2026-04", "label": "Apr 26", "total_bravos": 322, "is_complete": true},
+      {"period": "2026-05", "label": "May 26", "total_bravos": 335, "is_complete": true},
+      {"period": "2026-06", "label": "Jun 26", "total_bravos": 352, "is_complete": true},
+      {"period": "2026-07", "label": "Jul 26", "total_bravos": 352, "is_complete": true},
+      {"period": "2026-08", "label": "Aug 26", "total_bravos": 365, "is_complete": true},
+      {"period": "2026-09", "label": "Sep 26", "total_bravos": 387, "is_complete": true}
+    ],
+    "quarterly": [
+      {"financial_year": "2025-26", "quarter": "Q1", "label": "Q1 FY25-26", "total_bravos": 880, "is_complete": true},
+      {"financial_year": "2025-26", "quarter": "Q2", "label": "Q2 FY25-26", "total_bravos": 907, "is_complete": true},
+      {"financial_year": "2025-26", "quarter": "Q3", "label": "Q3 FY25-26", "total_bravos": 955, "is_complete": true},
+      {"financial_year": "2025-26", "quarter": "Q4", "label": "Q4 FY25-26", "total_bravos": 1032, "is_complete": true},
+      {"financial_year": "2026-27", "quarter": "Q1", "label": "Q1 FY26-27", "total_bravos": 1009, "is_complete": true},
+      {"financial_year": "2026-27", "quarter": "Q2", "label": "Q2 FY26-27", "total_bravos": 1104, "is_complete": true}
+    ],
+    "insight": {
+      "text": "September 2026 was the domain's highest month in the 13-month window at 387 Bravos.",
+      "evidence_metric_ids": ["monthly_trend"]
+    }
+  },
+  "organisation_scorecard": {
+    "row_level": "business",
+    "change_basis": "given",
+    "rows": [
+      {"id": "bus-a1", "label": "Business Alpha-1", "bravos_given": 236, "bravos_received": 228, "unique_givers": 104, "unique_recipients": 146, "giver_participation_pct": 33.5, "recipient_participation_pct": 47.1, "change_qoq_pct": 10.2, "change_yoy_pct": 22.3, "data_completeness_pct": 98.9, "upload_status": "green", "attention_flags": [], "display_priority": 1},
+      {"id": "bus-a2", "label": "Business Alpha-2", "bravos_given": 198, "bravos_received": 205, "unique_givers": 88, "unique_recipients": 125, "giver_participation_pct": 32.8, "recipient_participation_pct": 46.6, "change_qoq_pct": 7.9, "change_yoy_pct": 19.5, "data_completeness_pct": 98.2, "upload_status": "green", "attention_flags": [], "display_priority": 2},
+      {"id": "bus-a3", "label": "Business Alpha-3", "bravos_given": 164, "bravos_received": 158, "unique_givers": 72, "unique_recipients": 108, "giver_participation_pct": 29.4, "recipient_participation_pct": 44.1, "change_qoq_pct": 9.1, "change_yoy_pct": 17.9, "data_completeness_pct": 97.6, "upload_status": "green", "attention_flags": [], "display_priority": 3},
+      {"id": "bus-a4", "label": "Business Alpha-4", "bravos_given": 131, "bravos_received": 127, "unique_givers": 51, "unique_recipients": 78, "giver_participation_pct": 28.0, "recipient_participation_pct": 42.9, "change_qoq_pct": 6.4, "change_yoy_pct": 14.0, "data_completeness_pct": 97.1, "upload_status": "yellow", "attention_flags": ["Partial upload"], "display_priority": 4},
+      {"id": "bus-a5", "label": "Business Alpha-5", "bravos_given": 83, "bravos_received": 80, "unique_givers": 27, "unique_recipients": 41, "giver_participation_pct": 23.5, "recipient_participation_pct": 35.7, "change_qoq_pct": -3.5, "change_yoy_pct": 4.1, "data_completeness_pct": 96.4, "upload_status": "red", "attention_flags": ["Declining vs Q1", "Missing upload"], "display_priority": 5}
+    ],
+    "omitted_row_count": 0,
+    "omission_reason": null,
+    "unassigned_note": null
+  },
+  "collaboration": {
+    "cross_domain_share_pct": 53.5,
+    "within_domain_share_pct": 46.5,
+    "known_domain_bravos_denominator": 1089,
+    "denominator_description": "Bravos given or received by Domain Alpha where both domains are known",
+    "null_domain_excluded": true,
+    "flow_share_basis": "Share of the 1,089 Domain Alpha Bravos with both domains known",
+    "top_flows": [
+      {"giver_org": "Domain Alpha", "recipient_org": "Domain Beta", "count": 118, "share_pct": 10.8},
+      {"giver_org": "Domain Beta", "recipient_org": "Domain Alpha", "count": 104, "share_pct": 9.6},
+      {"giver_org": "Domain Gamma", "recipient_org": "Domain Alpha", "count": 86, "share_pct": 7.9},
+      {"giver_org": "Domain Alpha", "recipient_org": "Domain Delta", "count": 74, "share_pct": 6.8},
+      {"giver_org": "Domain Alpha", "recipient_org": "Domain Gamma", "count": 61, "share_pct": 5.6},
+      {"giver_org": "Domain Zeta", "recipient_org": "Domain Alpha", "count": 52, "share_pct": 4.8}
+    ]
+  },
+  "participation": {
+    "period_label": "Q2 FY 2026–27",
+    "population_count_approx": 1120,
+    "population_basis": "employee_records_in_bravo_data",
+    "unique_givers": 342,
+    "unique_recipients": 498,
+    "giver_participation_pct": 30.5,
+    "recipient_participation_pct": 44.5,
+    "headcount_is_approximate": true,
+    "required_disclaimer": "Participation percentages are indicative. The employee population is derived from employee records present in BRAVO data and may not represent the full active workforce.",
+    "row_level": "business",
+    "rows": [
+      {"id": "bus-a1", "label": "Business Alpha-1", "population_count_approx": 310, "unique_givers": 104, "unique_recipients": 146, "giver_participation_pct": 33.5, "recipient_participation_pct": 47.1},
+      {"id": "bus-a2", "label": "Business Alpha-2", "population_count_approx": 268, "unique_givers": 88, "unique_recipients": 125, "giver_participation_pct": 32.8, "recipient_participation_pct": 46.6},
+      {"id": "bus-a3", "label": "Business Alpha-3", "population_count_approx": 245, "unique_givers": 72, "unique_recipients": 108, "giver_participation_pct": 29.4, "recipient_participation_pct": 44.1},
+      {"id": "bus-a4", "label": "Business Alpha-4", "population_count_approx": 182, "unique_givers": 51, "unique_recipients": 78, "giver_participation_pct": 28.0, "recipient_participation_pct": 42.9},
+      {"id": "bus-a5", "label": "Business Alpha-5", "population_count_approx": 115, "unique_givers": 27, "unique_recipients": 41, "giver_participation_pct": 23.5, "recipient_participation_pct": 35.7}
+    ],
+    "supporting_indicators": [
+      {"id": "active_givers_6m_pct", "label": "Active givers", "value": 38.2, "unit": "pct", "window_label": "Rolling 6 months to 30 Sep 2026", "caveat_codes": ["ROLLING_WINDOW", "APPROX_HEADCOUNT"]},
+      {"id": "repeat_givers_quarter", "label": "Repeat givers (2+ months)", "value": 171, "unit": "count", "window_label": "Q2 FY 2026–27", "caveat_codes": []}
+    ]
+  },
+  "company_values": {
+    "value_method": "badge_name_keyword_mapping",
+    "methodology_validated_by_hr": false,
+    "total_value_bravos": 742,
+    "all_bravos_denominator": 1104,
+    "value_share_pct": 67.2,
+    "share_basis_label": "Value Bravos ÷ all Bravos in domain scope (quarterly report definition)",
+    "value_item_share_basis": "Share of all 1,104 Bravos in domain scope",
+    "values": [
+      {"value_id": "customer", "value_label": "Customer focus", "count": 236, "share_pct": 21.4},
+      {"value_id": "individual", "value_label": "Respect for the individual", "count": 171, "share_pct": 15.5},
+      {"value_id": "quality", "value_label": "Quality", "count": 141, "share_pct": 12.8},
+      {"value_id": "ethic", "value_label": "Ethics and integrity", "count": 118, "share_pct": 10.7},
+      {"value_id": "creativ", "value_label": "Creativity and innovation", "count": 76, "share_pct": 6.9}
+    ],
+    "required_disclaimer": "Company values are currently inferred from badge-name keyword mapping. Classification is indicative and requires HR validation."
+  },
+  "concentration": {
+    "top_10_giver_share_pct": 21.4,
+    "top_10_giver_share_context": {"period_label": "Q2 FY 2026–27", "population_description": "Share of Domain Alpha's Bravos given by its 10 most active givers"},
+    "top_10pct_recipient_share_pct": 29.8,
+    "top_10pct_recipient_share_context": {"period_label": "Q2 FY 2026–27", "population_description": "Share received by the top 10% of Domain Alpha recipients"},
+    "recipient_gini": 0.39,
+    "recipient_gini_context": {"period_label": "Q2 FY 2026–27", "population_description": "Received counts per Domain Alpha recipient with at least one Bravo"}
+  },
+  "programme_health": {
+    "data_completeness_pct": 98.1,
+    "incomplete_bravos": 21,
+    "upload_status_period_label": "Months of Q2 FY 2026–27",
+    "upload_status_counts": {"green": 8, "yellow": 1, "red": 1, "not_expected": 0},
+    "units_missing_data": 1,
+    "missing_data_orgs": [
+      {"label": "Unit A-14", "level": "unit", "status": "red", "note": "No upload for Sep 2026"},
+      {"label": "Unit A-08", "level": "unit", "status": "yellow", "note": "Partial upload"}
+    ],
+    "unassigned_bravos": null,
+    "unassigned_note": null,
+    "low_participation_threshold_label": "Units under 10% giver participation (quarterly report rule)",
+    "low_participation_orgs": [
+      {"label": "Unit A-14", "level": "unit", "giver_participation_pct": 7.8},
+      {"label": "Unit A-09", "level": "unit", "giver_participation_pct": 9.1}
+    ],
+    "culture_index": null
+  },
+  "narrative": {
+    "executive_summary": {
+      "text": "Domain Alpha recorded 1,104 Bravos in Q2 FY 2026–27, its highest quarter on record: up 9.4% on Q1 and 21.7% year on year.",
+      "evidence_metric_ids": ["total_bravos", "qoq_change_pct", "yoy_change_pct", "quarter_rank"]
+    },
+    "achievements": [
+      {"text": "Highest quarter on record for the domain: 1,104 Bravos, rank 1 of 6.", "evidence_metric_ids": ["total_bravos", "quarter_rank"]},
+      {"text": "53.5% of the domain's Bravos with known domains involved another domain.", "evidence_metric_ids": ["cross_domain_share"]},
+      {"text": "Business Alpha-1 recorded the highest indicative giver participation in the domain at 33.5%.", "evidence_metric_ids": ["giver_participation_pct"]}
+    ],
+    "concerns": [
+      {"text": "Unit A-14 (Business Alpha-5) has no upload for September 2026.", "severity": "critical", "evidence_metric_ids": ["upload_status"]},
+      {"text": "Two units are below the 10% giver-participation rule: Unit A-14 and Unit A-09.", "severity": "caution", "evidence_metric_ids": ["low_participation_units"]},
+      {"text": "Bravos given in Business Alpha-5 fell 3.5% versus Q1 FY 2026–27.", "severity": "caution", "evidence_metric_ids": ["org_change_qoq"]}
+    ],
+    "actions": [
+      {"text": "Confirm the September upload for Unit A-14 with the Business Alpha-5 lead.", "owner_role": "Domain Head", "timeframe": "Next reporting cycle", "evidence_metric_ids": ["upload_status"]},
+      {"text": "Review giver participation in Units A-09 and A-14 with their business leads.", "owner_role": "Business leads", "timeframe": "Q3 FY 2026–27", "evidence_metric_ids": ["low_participation_units"]}
+    ],
+    "discussion_points": []
+  },
+  "metric_definitions": [
+    {"id": "total_bravos", "label": "Domain Bravos", "definition": "Bravos given or received by people in Domain Alpha in the quarter (counted once).", "unit": "count", "period_label": "Q2 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": ["ORG_AS_AT_AWARD_DATE"]},
+    {"id": "qoq_change_pct", "label": "Change vs previous quarter", "definition": "(Quarter total − previous financial quarter total) ÷ previous quarter total × 100.", "unit": "pct_change", "period_label": "Q2 vs Q1 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": []},
+    {"id": "yoy_change_pct", "label": "Change vs same quarter last year", "definition": "(Quarter total − same quarter previous FY) ÷ that total × 100.", "unit": "pct_change", "period_label": "Q2 FY 2026–27 vs Q2 FY 2025–26", "source": "BRAVO backend report service", "caveat_codes": []},
+    {"id": "quarter_rank", "label": "Quarter rank", "definition": "Rank of the domain's quarter total among its financial quarters on record.", "unit": "count", "period_label": "All quarters on record", "source": "BRAVO backend report service", "caveat_codes": []},
+    {"id": "monthly_trend", "label": "Monthly Bravos", "definition": "Bravos per calendar month given or received by the domain.", "unit": "count", "period_label": "Sep 2025 – Sep 2026", "source": "BRAVO backend report service", "caveat_codes": []},
+    {"id": "org_change_qoq", "label": "Business change vs previous quarter", "definition": "Change in Bravos given by each business versus the previous financial quarter.", "unit": "pct_change", "period_label": "Q2 vs Q1 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": ["ORG_AS_AT_AWARD_DATE"]},
+    {"id": "cross_domain_share", "label": "Cross-domain share", "definition": "Domain Bravos where the other party is in a different domain, as a share of those with both domains known.", "unit": "pct", "period_label": "Q2 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": ["NULL_DOMAIN_EXCLUDED"]},
+    {"id": "giver_participation_pct", "label": "Giver participation", "definition": "Unique givers ÷ approximate employee population × 100.", "unit": "pct", "period_label": "Q2 FY 2026–27", "numerator_description": "Unique givers", "denominator_description": "Employee records present in BRAVO data", "source": "BRAVO backend report service", "caveat_codes": ["APPROX_HEADCOUNT"]},
+    {"id": "low_participation_units", "label": "Units under 10% giver participation", "definition": "Units where distinct givers ÷ active employees on record is below 10%.", "unit": "count", "period_label": "Q2 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": ["APPROX_HEADCOUNT"]},
+    {"id": "value_share_pct", "label": "Value Bravos share", "definition": "Value Bravos ÷ all Bravos in domain scope × 100 (quarterly report definition).", "unit": "pct", "period_label": "Q2 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": ["VALUE_KEYWORD_MAPPING"]},
+    {"id": "upload_status", "label": "Upload status", "definition": "Unit-month upload status from the BRAVO upload-status board rules.", "unit": "count", "period_label": "Months of Q2 FY 2026–27", "source": "BRAVO upload status service", "caveat_codes": []},
+    {"id": "data_completeness_pct", "label": "Data completeness", "definition": "100 − share of the domain's Bravos with status 'incomplete'.", "unit": "pct", "period_label": "Q2 FY 2026–27", "source": "BRAVO backend report service", "caveat_codes": []}
+  ],
+  "data_warnings": [
+    {"code": "SYNTHETIC_SAMPLE", "message": "All figures in this deck are synthetic sample values and do not describe real company performance.", "affected_metric_ids": [], "severity": "info", "applies_to": []},
+    {"code": "ORG_AS_AT_AWARD_DATE", "message": "Business and unit are recorded as at the award date; headcount uses each employee's current unit.", "affected_metric_ids": ["giver_participation_pct"], "severity": "info", "applies_to": ["participation"]}
+  ]
+}

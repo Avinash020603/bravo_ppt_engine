@@ -1,0 +1,9 @@
+.venv
+.env
+output
+qa_render
+tests
+tools
+__pycache__
+*.pyc
+.pytest_cache

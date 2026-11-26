@@ -1,0 +1,2303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bravo.internal/schemas/bravo_presentation/1.0.0.json",
+  "title": "BRAVO presentation payload",
+  "description": "Contract 1.0.0 for the standalone BRAVO PowerPoint engine. All KPI values are calculated by the BRAVO backend; null means unavailable (never zero). Additional cross-field rules (financial-quarter dates, audience/scope, evidence ids resolving to metric_definitions) are enforced by the engine.",
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 220,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_metric_ids": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Metric Ids",
+          "type": "array"
+        },
+        "owner_role": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owner Role"
+        },
+        "timeframe": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeframe"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Collaboration": {
+      "additionalProperties": false,
+      "properties": {
+        "cross_domain_share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cross Domain Share Pct"
+        },
+        "within_domain_share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Within Domain Share Pct"
+        },
+        "known_domain_bravos_denominator": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Known Domain Bravos Denominator"
+        },
+        "denominator_description": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator Description"
+        },
+        "null_domain_excluded": {
+          "title": "Null Domain Excluded",
+          "type": "boolean"
+        },
+        "flow_share_basis": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What each flow's share_pct is a share of.",
+          "title": "Flow Share Basis"
+        },
+        "top_flows": {
+          "items": {
+            "$ref": "#/$defs/Flow"
+          },
+          "maxItems": 20,
+          "title": "Top Flows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "null_domain_excluded"
+      ],
+      "title": "Collaboration",
+      "type": "object"
+    },
+    "CompanyValues": {
+      "additionalProperties": false,
+      "properties": {
+        "value_method": {
+          "const": "badge_name_keyword_mapping",
+          "title": "Value Method",
+          "type": "string"
+        },
+        "methodology_validated_by_hr": {
+          "const": false,
+          "description": "False under contract 1.x; a future contract may change this after HR validation.",
+          "title": "Methodology Validated By Hr",
+          "type": "boolean"
+        },
+        "total_value_bravos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Value Bravos"
+        },
+        "all_bravos_denominator": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All Bravos Denominator"
+        },
+        "value_share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Share Pct"
+        },
+        "share_basis_label": {
+          "description": "Exact numerator/denominator label, e.g. 'Value Bravos ÷ all Bravos in scope (quarterly report)'.",
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Share Basis Label",
+          "type": "string"
+        },
+        "value_item_share_basis": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What each value's share_pct is a share of.",
+          "title": "Value Item Share Basis"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/ValueItem"
+          },
+          "maxItems": 10,
+          "title": "Values",
+          "type": "array"
+        },
+        "required_disclaimer": {
+          "maxLength": 300,
+          "minLength": 20,
+          "title": "Required Disclaimer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value_method",
+        "methodology_validated_by_hr",
+        "share_basis_label",
+        "required_disclaimer"
+      ],
+      "title": "CompanyValues",
+      "type": "object"
+    },
+    "Concentration": {
+      "additionalProperties": false,
+      "properties": {
+        "top_10_giver_share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top 10 Giver Share Pct"
+        },
+        "top_10_giver_share_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasureContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "top_10pct_recipient_share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top 10Pct Recipient Share Pct"
+        },
+        "top_10pct_recipient_share_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasureContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recipient_gini": {
+          "anyOf": [
+            {
+              "description": "Gini coefficient, 0-1",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient Gini"
+        },
+        "recipient_gini_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeasureContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Concentration",
+      "type": "object"
+    },
+    "Concern": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 220,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_metric_ids": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Metric Ids",
+          "type": "array"
+        },
+        "severity": {
+          "default": "informational",
+          "enum": [
+            "informational",
+            "caution",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Concern",
+      "type": "object"
+    },
+    "CultureIndex": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "window_label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Window Label",
+          "type": "string"
+        },
+        "methodology_validated_by_hr": {
+          "const": false,
+          "title": "Methodology Validated By Hr",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "value",
+        "window_label",
+        "methodology_validated_by_hr"
+      ],
+      "title": "CultureIndex",
+      "type": "object"
+    },
+    "DataWarning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 60,
+          "minLength": 2,
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "affected_metric_ids": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*$",
+            "type": "string"
+          },
+          "title": "Affected Metric Ids",
+          "type": "array"
+        },
+        "severity": {
+          "default": "info",
+          "enum": [
+            "info",
+            "caution",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "applies_to": {
+          "description": "Slides on which to surface this warning.",
+          "items": {
+            "enum": [
+              "snapshot",
+              "momentum",
+              "scorecard",
+              "collaboration",
+              "participation",
+              "values",
+              "programme_health",
+              "actions"
+            ],
+            "type": "string"
+          },
+          "title": "Applies To",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "DataWarning",
+      "type": "object"
+    },
+    "Flow": {
+      "additionalProperties": false,
+      "properties": {
+        "giver_org": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Giver Org",
+          "type": "string"
+        },
+        "recipient_org": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Recipient Org",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Share Pct"
+        }
+      },
+      "required": [
+        "giver_org",
+        "recipient_org",
+        "count"
+      ],
+      "title": "Flow",
+      "type": "object"
+    },
+    "LowParticipationOrg": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "domain",
+            "business",
+            "unit"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "giver_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Giver Participation Pct"
+        }
+      },
+      "required": [
+        "label",
+        "level"
+      ],
+      "title": "LowParticipationOrg",
+      "type": "object"
+    },
+    "MeasureContext": {
+      "additionalProperties": false,
+      "properties": {
+        "period_label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Period Label",
+          "type": "string"
+        },
+        "population_description": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Population Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "period_label",
+        "population_description"
+      ],
+      "title": "MeasureContext",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "report_title": {
+          "default": "BRAVO Executive Review",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Report Title",
+          "type": "string"
+        },
+        "period": {
+          "$ref": "#/$defs/Period"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "confidentiality": {
+          "default": "Confidential — Internal Use Only",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Confidentiality",
+          "type": "string"
+        },
+        "data_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional banner shown on the cover and footer, e.g. 'SYNTHETIC SAMPLE DATA'.",
+          "title": "Data Label"
+        }
+      },
+      "required": [
+        "period",
+        "generated_at"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "MetricDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9_.\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "definition": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "count",
+            "pct",
+            "pct_change",
+            "ratio",
+            "index",
+            "gini"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "period_label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Period Label",
+          "type": "string"
+        },
+        "numerator_description": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numerator Description"
+        },
+        "denominator_description": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator Description"
+        },
+        "source": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "caveat_codes": {
+          "items": {
+            "maxLength": 60,
+            "minLength": 2,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Caveat Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "definition",
+        "unit",
+        "period_label",
+        "source"
+      ],
+      "title": "MetricDefinition",
+      "type": "object"
+    },
+    "MonthPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "description": "YYYY-MM",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+          "title": "Period",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 16,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "total_bravos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Bravos"
+        },
+        "is_complete": {
+          "title": "Is Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "period",
+        "label",
+        "total_bravos",
+        "is_complete"
+      ],
+      "title": "MonthPoint",
+      "type": "object"
+    },
+    "Narrative": {
+      "additionalProperties": false,
+      "properties": {
+        "executive_summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Statement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "achievements": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "maxItems": 3,
+          "title": "Achievements",
+          "type": "array"
+        },
+        "concerns": {
+          "items": {
+            "$ref": "#/$defs/Concern"
+          },
+          "maxItems": 3,
+          "title": "Concerns",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "maxItems": 3,
+          "title": "Actions",
+          "type": "array"
+        },
+        "discussion_points": {
+          "items": {
+            "$ref": "#/$defs/Statement"
+          },
+          "maxItems": 3,
+          "title": "Discussion Points",
+          "type": "array"
+        }
+      },
+      "title": "Narrative",
+      "type": "object"
+    },
+    "OrgException": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "domain",
+            "business",
+            "unit"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "green",
+                "yellow",
+                "red",
+                "not_expected"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "label",
+        "level"
+      ],
+      "title": "OrgException",
+      "type": "object"
+    },
+    "OrganisationScorecard": {
+      "additionalProperties": false,
+      "properties": {
+        "row_level": {
+          "enum": [
+            "domain",
+            "business",
+            "unit"
+          ],
+          "title": "Row Level",
+          "type": "string"
+        },
+        "change_basis": {
+          "description": "Which count change_qoq_pct/change_yoy_pct refer to.",
+          "enum": [
+            "given",
+            "received",
+            "total"
+          ],
+          "title": "Change Basis",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/ScorecardRow"
+          },
+          "maxItems": 60,
+          "title": "Rows",
+          "type": "array"
+        },
+        "omitted_row_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Omitted Row Count",
+          "type": "integer"
+        },
+        "omission_reason": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Omission Reason"
+        },
+        "unassigned_note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unassigned Note"
+        }
+      },
+      "required": [
+        "row_level",
+        "change_basis"
+      ],
+      "title": "OrganisationScorecard",
+      "type": "object"
+    },
+    "Participation": {
+      "additionalProperties": false,
+      "properties": {
+        "period_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Label"
+        },
+        "population_count_approx": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population Count Approx"
+        },
+        "population_basis": {
+          "const": "employee_records_in_bravo_data",
+          "title": "Population Basis",
+          "type": "string"
+        },
+        "unique_givers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Givers"
+        },
+        "unique_recipients": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Recipients"
+        },
+        "giver_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Giver Participation Pct"
+        },
+        "recipient_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient Participation Pct"
+        },
+        "headcount_is_approximate": {
+          "const": true,
+          "description": "Must be true under contract 1.x: the population is derived from BRAVO data, not an HR master.",
+          "title": "Headcount Is Approximate",
+          "type": "boolean"
+        },
+        "required_disclaimer": {
+          "maxLength": 300,
+          "minLength": 20,
+          "title": "Required Disclaimer",
+          "type": "string"
+        },
+        "row_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "domain",
+                "business",
+                "unit"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row Level"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/ParticipationRow"
+          },
+          "maxItems": 60,
+          "title": "Rows",
+          "type": "array"
+        },
+        "supporting_indicators": {
+          "items": {
+            "$ref": "#/$defs/SupportingIndicator"
+          },
+          "maxItems": 4,
+          "title": "Supporting Indicators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "population_basis",
+        "headcount_is_approximate",
+        "required_disclaimer"
+      ],
+      "title": "Participation",
+      "type": "object"
+    },
+    "ParticipationRow": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "population_count_approx": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Population Count Approx"
+        },
+        "unique_givers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Givers"
+        },
+        "unique_recipients": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Recipients"
+        },
+        "giver_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Giver Participation Pct"
+        },
+        "recipient_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient Participation Pct"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "ParticipationRow",
+      "type": "object"
+    },
+    "Period": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "financial_quarter",
+          "description": "Only financial-year quarters (April-March) are supported.",
+          "title": "Type",
+          "type": "string"
+        },
+        "financial_year": {
+          "description": "e.g. 2026-27",
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Financial Year",
+          "type": "string"
+        },
+        "quarter": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "title": "Quarter",
+          "type": "string"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "format": "date",
+          "title": "End Date",
+          "type": "string"
+        },
+        "is_closed": {
+          "description": "True when the quarter has ended and all its months are in the data.",
+          "title": "Is Closed",
+          "type": "boolean"
+        },
+        "data_through": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last date covered by the underlying data.",
+          "title": "Data Through"
+        }
+      },
+      "required": [
+        "type",
+        "financial_year",
+        "quarter",
+        "start_date",
+        "end_date",
+        "is_closed"
+      ],
+      "title": "Period",
+      "type": "object"
+    },
+    "PresentationOptions": {
+      "additionalProperties": false,
+      "properties": {
+        "audience": {
+          "enum": [
+            "cxo",
+            "domain_head"
+          ],
+          "title": "Audience",
+          "type": "string"
+        },
+        "slide_count": {
+          "default": 9,
+          "description": "Main-deck length: 8 (compact), 9 (standard), 10 (with methodology slide).",
+          "maximum": 10,
+          "minimum": 8,
+          "title": "Slide Count",
+          "type": "integer"
+        },
+        "theme": {
+          "const": "premium_consulting",
+          "default": "premium_consulting",
+          "title": "Theme",
+          "type": "string"
+        },
+        "include_appendix": {
+          "default": false,
+          "description": "Append full scorecard / methodology appendix slides.",
+          "title": "Include Appendix",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "audience"
+      ],
+      "title": "PresentationOptions",
+      "type": "object"
+    },
+    "ProgrammeHealth": {
+      "additionalProperties": false,
+      "properties": {
+        "data_completeness_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Completeness Pct"
+        },
+        "incomplete_bravos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Incomplete Bravos"
+        },
+        "upload_status_period_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upload Status Period Label"
+        },
+        "upload_status_counts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UploadStatusCounts"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "units_missing_data": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units Missing Data"
+        },
+        "missing_data_orgs": {
+          "items": {
+            "$ref": "#/$defs/OrgException"
+          },
+          "maxItems": 30,
+          "title": "Missing Data Orgs",
+          "type": "array"
+        },
+        "unassigned_bravos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unassigned Bravos"
+        },
+        "unassigned_note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unassigned Note"
+        },
+        "low_participation_threshold_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Backend rule, e.g. 'Units under 10% giver participation'.",
+          "title": "Low Participation Threshold Label"
+        },
+        "low_participation_orgs": {
+          "items": {
+            "$ref": "#/$defs/LowParticipationOrg"
+          },
+          "maxItems": 30,
+          "title": "Low Participation Orgs",
+          "type": "array"
+        },
+        "culture_index": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CultureIndex"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ProgrammeHealth",
+      "type": "object"
+    },
+    "QuarterPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "financial_year": {
+          "description": "e.g. 2026-27",
+          "pattern": "^\\d{4}-\\d{2}$",
+          "title": "Financial Year",
+          "type": "string"
+        },
+        "quarter": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "title": "Quarter",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 24,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "total_bravos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Bravos"
+        },
+        "is_complete": {
+          "title": "Is Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "financial_year",
+        "quarter",
+        "label",
+        "total_bravos",
+        "is_complete"
+      ],
+      "title": "QuarterPoint",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "company",
+            "domain"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "domain_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain Id"
+        },
+        "domain_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain Name"
+        },
+        "scope_label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Scope Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "scope_label"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "ScorecardRow": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable opaque identifier",
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "bravos_given": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bravos Given"
+        },
+        "bravos_received": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bravos Received"
+        },
+        "unique_givers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Givers"
+        },
+        "unique_recipients": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Recipients"
+        },
+        "giver_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Giver Participation Pct"
+        },
+        "recipient_participation_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient Participation Pct"
+        },
+        "change_qoq_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage change; -100 or higher",
+              "minimum": -100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Qoq Pct"
+        },
+        "change_yoy_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage change; -100 or higher",
+              "minimum": -100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Yoy Pct"
+        },
+        "data_completeness_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Completeness Pct"
+        },
+        "upload_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "green",
+                "yellow",
+                "red",
+                "not_expected"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upload Status"
+        },
+        "attention_flags": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Attention Flags",
+          "type": "array"
+        },
+        "display_priority": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Backend ordering; 1 shown first.",
+          "title": "Display Priority"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "ScorecardRow",
+      "type": "object"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 220,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_metric_ids": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*$",
+            "type": "string"
+          },
+          "title": "Evidence Metric Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Statement",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "total_bravos": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Bravos"
+        },
+        "qoq_change_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage change; -100 or higher",
+              "minimum": -100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qoq Change Pct"
+        },
+        "qoq_is_new": {
+          "default": false,
+          "description": "Backend marks growth from a zero base as 'New'.",
+          "title": "Qoq Is New",
+          "type": "boolean"
+        },
+        "yoy_change_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage change; -100 or higher",
+              "minimum": -100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Yoy Change Pct"
+        },
+        "yoy_is_new": {
+          "default": false,
+          "title": "Yoy Is New",
+          "type": "boolean"
+        },
+        "unique_givers": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Givers"
+        },
+        "unique_recipients": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unique Recipients"
+        },
+        "bravos_given": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Domain Head: Bravos given by people in the domain.",
+          "title": "Bravos Given"
+        },
+        "bravos_received": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Domain Head: Bravos received by people in the domain.",
+          "title": "Bravos Received"
+        },
+        "previous_period_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Period Label"
+        },
+        "previous_period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Period Start"
+        },
+        "previous_period_end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Period End"
+        },
+        "previous_period_total": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Period Total"
+        },
+        "prior_year_period_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prior Year Period Label"
+        },
+        "prior_year_period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prior Year Period Start"
+        },
+        "prior_year_period_end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prior Year Period End"
+        },
+        "prior_year_period_total": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prior Year Period Total"
+        },
+        "quarter_rank": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quarter Rank"
+        },
+        "quarters_in_history": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quarters In History"
+        },
+        "rank_scope_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 'of 6 financial quarters on record'",
+          "title": "Rank Scope Label"
+        }
+      },
+      "title": "Summary",
+      "type": "object"
+    },
+    "SupportingIndicator": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9_.\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "count",
+            "pct",
+            "ratio"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "window_label": {
+          "description": "Exact window, e.g. 'Rolling 6 months to 30 Sep 2026'.",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Window Label",
+          "type": "string"
+        },
+        "caveat_codes": {
+          "items": {
+            "maxLength": 60,
+            "minLength": 2,
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Caveat Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "value",
+        "unit",
+        "window_label"
+      ],
+      "title": "SupportingIndicator",
+      "type": "object"
+    },
+    "Trend": {
+      "additionalProperties": false,
+      "properties": {
+        "monthly": {
+          "items": {
+            "$ref": "#/$defs/MonthPoint"
+          },
+          "maxItems": 24,
+          "title": "Monthly",
+          "type": "array"
+        },
+        "quarterly": {
+          "items": {
+            "$ref": "#/$defs/QuarterPoint"
+          },
+          "maxItems": 12,
+          "title": "Quarterly",
+          "type": "array"
+        },
+        "insight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Statement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Trend",
+      "type": "object"
+    },
+    "UploadStatusCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "green": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Green"
+        },
+        "yellow": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Yellow"
+        },
+        "red": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Red"
+        },
+        "not_expected": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Expected"
+        }
+      },
+      "title": "UploadStatusCounts",
+      "type": "object"
+    },
+    "ValueItem": {
+      "additionalProperties": false,
+      "properties": {
+        "value_id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Value Id",
+          "type": "string"
+        },
+        "value_label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Value Label",
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Count"
+        },
+        "share_pct": {
+          "anyOf": [
+            {
+              "description": "Percentage, 0-100",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Share Pct"
+        }
+      },
+      "required": [
+        "value_id",
+        "value_label",
+        "count"
+      ],
+      "title": "ValueItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "presentation": {
+      "$ref": "#/$defs/PresentationOptions"
+    },
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "trend": {
+      "$ref": "#/$defs/Trend"
+    },
+    "organisation_scorecard": {
+      "$ref": "#/$defs/OrganisationScorecard"
+    },
+    "collaboration": {
+      "$ref": "#/$defs/Collaboration"
+    },
+    "participation": {
+      "$ref": "#/$defs/Participation"
+    },
+    "company_values": {
+      "$ref": "#/$defs/CompanyValues"
+    },
+    "concentration": {
+      "$ref": "#/$defs/Concentration"
+    },
+    "programme_health": {
+      "$ref": "#/$defs/ProgrammeHealth"
+    },
+    "narrative": {
+      "$ref": "#/$defs/Narrative"
+    },
+    "metric_definitions": {
+      "items": {
+        "$ref": "#/$defs/MetricDefinition"
+      },
+      "maxItems": 120,
+      "minItems": 1,
+      "title": "Metric Definitions",
+      "type": "array"
+    },
+    "data_warnings": {
+      "items": {
+        "$ref": "#/$defs/DataWarning"
+      },
+      "maxItems": 30,
+      "title": "Data Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "metadata",
+    "presentation",
+    "scope",
+    "summary",
+    "trend",
+    "organisation_scorecard",
+    "collaboration",
+    "participation",
+    "company_values",
+    "concentration",
+    "programme_health",
+    "narrative",
+    "metric_definitions"
+  ],
+  "type": "object"
+}
