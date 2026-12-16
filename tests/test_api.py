@@ -42,7 +42,7 @@ def test_health(dev_client):
 def test_capabilities(dev_client):
     body = dev_client.get("/api/v1/capabilities").json()
     assert body["audiences"] == ["cxo", "domain_head"]
-    assert body["schema_version"] == "1.0.0"
+    assert body["schema_version"] == "1.1.0"
     assert body["external_network_calls"] is False
     assert len(body["slide_profiles"][0]["slides"]) == 9
 

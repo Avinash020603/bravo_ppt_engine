@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://bravo.internal/schemas/bravo_presentation/1.0.0.json",
+  "$id": "https://bravo.internal/schemas/bravo_presentation/1.1.0.json",
   "title": "BRAVO presentation payload",
-  "description": "Contract 1.0.0 for the standalone BRAVO PowerPoint engine. All KPI values are calculated by the BRAVO backend; null means unavailable (never zero). Additional cross-field rules (financial-quarter dates, audience/scope, evidence ids resolving to metric_definitions) are enforced by the engine.",
+  "description": "Contract 1.1.0 for the standalone BRAVO PowerPoint engine. All KPI values are calculated by the BRAVO backend; null means unavailable (never zero). Additional cross-field rules (financial-quarter dates, audience/scope, evidence ids resolving to metric_definitions) are enforced by the engine.",
   "$defs": {
     "Action": {
       "additionalProperties": false,
@@ -774,6 +774,17 @@
     "Narrative": {
       "additionalProperties": false,
       "properties": {
+        "slide_titles": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlideTitles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "executive_summary": {
           "anyOf": [
             {
@@ -1725,6 +1736,126 @@
         "label"
       ],
       "title": "ScorecardRow",
+      "type": "object"
+    },
+    "SlideTitles": {
+      "additionalProperties": false,
+      "description": "Optional takeaway titles written upstream (schema 1.1). A missing title keeps the engine's own.",
+      "properties": {
+        "snapshot": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot"
+        },
+        "momentum": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Momentum"
+        },
+        "scorecard": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scorecard"
+        },
+        "collaboration": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collaboration"
+        },
+        "participation": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Participation"
+        },
+        "values": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Values"
+        },
+        "programme_health": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Programme Health"
+        },
+        "actions": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actions"
+        }
+      },
+      "title": "SlideTitles",
       "type": "object"
     },
     "Statement": {

@@ -9,7 +9,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from starlette.background import BackgroundTask
 
 from app import SUPPORTED_SCHEMA_MAJOR, SUPPORTED_SCHEMA_VERSION, __version__
@@ -110,3 +110,29 @@ async def generate(request: Request):
         background=BackgroundTask(deck.cleanup),
         headers={"X-Engine-Warnings": str(len(result.warnings)), "Cache-Control": "no-store"},
     )
+
+
+# ---------- Executive Pack deck (the Claude Slides design; pack schema 1.x) ----------
+@api.post("/decks/executive-pack", tags=["presentations"],
+          responses={200: {"content": {PPTX_MEDIA_TYPE: {}}, "description": "Executive Pack deck"}})
+async def executive_pack_deck(request: Request):
+    from pydantic import ValidationError
+
+    from app.pack import render as pack_render
+    from app.pack.schema import PackDeck
+
+    raw, issues = await _read_json(request)
+    if issues:
+        return JSONResponse({"valid": False, "errors": [i.as_dict() for i in issues]}, status_code=422)
+    try:
+        deck = PackDeck.model_validate(raw)
+    except ValidationError as exc:
+        errors = [{"path": ".".join(str(p) for p in e["loc"]), "message": e["msg"], "code": e["type"]}
+                  for e in exc.errors()]
+        return JSONResponse({"valid": False, "errors": errors[:50]}, status_code=422)
+    started = time.perf_counter()
+    data = await run_in_threadpool(pack_render.pptx_bytes, deck)
+    log.info("generated executive pack deck audience=%s in %.0f ms", deck.meta.audience,
+             (time.perf_counter() - started) * 1000)
+    return Response(content=data, media_type=PPTX_MEDIA_TYPE, headers={
+        "Content-Disposition": f'attachment; filename="{pack_render.filename(deck)}"', "Cache-Control": "no-store"})

@@ -148,6 +148,23 @@ def test_no_actions_shows_discussion_points(cxo):
     assert "Management actions" not in texts
 
 
+def test_supplied_slide_titles_replace_the_engine_titles(cxo):
+    cxo["schema_version"] = "1.1.0"
+    cxo["narrative"]["slide_titles"] = {"momentum": "Recognition hit a record high this quarter",
+                                        "actions": "Three things leadership should do next"}
+    prs = build(cxo)
+    assert "Recognition hit a record high this quarter" in slide_texts(prs.slides[2])
+    assert "Three things leadership should do next" in slide_texts(prs.slides[8])
+    assert "Executive snapshot" not in slide_texts(prs.slides[1])   # titles not supplied keep the engine's own
+
+
+def test_slide_titles_are_length_checked(cxo):
+    cxo["narrative"]["slide_titles"] = {"snapshot": "x" * 91}
+    assert not validate_payload(cxo).valid
+    cxo["narrative"]["slide_titles"] = {"unknown_slide": "Hello"}
+    assert not validate_payload(cxo).valid
+
+
 def test_titles_do_not_invent_targets_or_causes(cxo):
     prs = build(cxo)
     all_text = " ".join(t for s in prs.slides for t in slide_texts(s)).lower()

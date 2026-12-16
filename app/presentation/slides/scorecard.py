@@ -52,6 +52,8 @@ def render(ctx: RenderContext, spec: SlideSpec):
     ]
     body = []
     for r in shown:
+        # Every cell is kept to one line: PowerPoint grows table rows to fit wrapped text, which would push
+        # the table into the caveat band. Full text stays in the backend data; flags are short by contract.
         body.append([
             CellStyle(truncate(r.label, 30), bold=True),
             CellStyle(fmt_int(r.bravos_given)),
@@ -63,8 +65,9 @@ def render(ctx: RenderContext, spec: SlideSpec):
             CellStyle(fmt_pct(r.data_completeness_pct)),
             CellStyle(STATUS_LABEL.get(r.upload_status, "—"),
                       marker=status_colour(ctx, r.upload_status) if r.upload_status else None),
-            CellStyle(truncate("; ".join(r.attention_flags), 40) if r.attention_flags else "—",
-                      color=P.grey_dark),
+            CellStyle(truncate(r.attention_flags[0] + (f" +{len(r.attention_flags) - 1}"
+                                                      if len(r.attention_flags) > 1 else ""), 18)
+                      if r.attention_flags else "—", color=P.grey_dark),
         ])
 
     top = G.content_top - Inches(0.05)
@@ -88,7 +91,10 @@ def render(ctx: RenderContext, spec: SlideSpec):
         notes.append(f"{sc.omitted_row_count} row(s) omitted by the backend{reason}.")
     if sc.unassigned_note:
         notes.append(sc.unassigned_note)
+    if any(len(r.attention_flags) > 1 for r in shown):
+        notes.append("“+n” = further attention flags (listed in the speaker notes).")
     notes.append("Rows are not ranked by any composite score. Totals may not sum to the overall figure.")
+    ctx.notes.extend(f"{r.label}: {'; '.join(r.attention_flags)}" for r in shown if r.attention_flags)
     note_line(slide, ctx, G.margin_x, table_bottom + Inches(0.08), G.content_width, Inches(0.32), "  ".join(notes))
 
     caveat_box(slide, ctx, G.margin_x, Inches(6.22), G.content_width, Inches(0.45), "* Indicative",

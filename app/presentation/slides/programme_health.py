@@ -35,11 +35,34 @@ def _upload_chips(slide, ctx: RenderContext, x: int, y: int, w: int, counts, per
     return y + Inches(0.75)
 
 
-def _exception_list(slide, ctx: RenderContext, x: int, y: int, w: int, h: int, heading: str, lines: list[list[Run]]):
+LINE_H = Inches(0.215)   # one 10.5 pt line at 0.95 spacing
+
+
+def _exception_list(slide, ctx: RenderContext, x: int, y: int, w: int, h: int, heading: str,
+                    items: list[tuple[str | None, str, str]]):
+    """Heading plus one-line items (status, label, detail). Items are truncated to one line and the list is
+    capped to the space available, with '+n more', so nothing can overflow into the caveat band."""
     P, T = ctx.P, ctx.T
-    paras = [[Run(heading, bold=True, color=P.ink, size=T.small)]]
-    paras += lines if lines else [[Run("None reported", color=P.grey)]]
-    add_text(slide, ctx, x, y, w, h, paras, size=T.small, space_after=Pt(3))
+    heading_h = Inches(0.48) if len(heading) > int(w / Inches(1) * 14) else Inches(0.28)
+    add_text(slide, ctx, x, y, w, heading_h, heading, size=T.small, bold=True, color=P.ink)
+    budget = int(w / Inches(1) * 13.5)            # ~characters per line at 10.5 pt
+    capacity = max(1, int((h - heading_h) / LINE_H))
+    if not items:
+        add_text(slide, ctx, x, y + heading_h, w, LINE_H, "None reported", size=T.small, color=P.grey)
+        return
+    shown = items if len(items) <= capacity else items[: capacity - 1]
+    paras = []
+    for status, label, detail in shown:
+        runs = [Run("● ", color=status_colour(ctx, status))] if status else []
+        room = budget - (2 if status else 0)
+        lbl = truncate(label, max(20, room - (len(detail) + 2 if detail else 0)))   # the name matters most
+        runs.append(Run(lbl, bold=True, color=P.ink))
+        if detail and room - len(lbl) - 2 >= 5:
+            runs.append(Run("  " + truncate(detail, room - len(lbl) - 2), color=P.grey_dark))
+        paras.append(runs)
+    if len(shown) < len(items):
+        paras.append([Run(f"+{len(items) - len(shown)} more (see speaker notes)", color=P.grey)])
+    add_text(slide, ctx, x, y + heading_h, w, h - heading_h, paras, size=T.small, line_spacing=0.95)
 
 
 def render(ctx: RenderContext, spec: SlideSpec):
@@ -71,41 +94,34 @@ def render(ctx: RenderContext, spec: SlideSpec):
     y += Inches(1.35)
     y = _upload_chips(slide, ctx, G.margin_x, y, lw, ph.upload_status_counts, ph.upload_status_period_label)
 
-    def org_line(o) -> list[Run]:
-        runs = []
-        if o.status:
-            runs.append(Run("● ", color=status_colour(ctx, o.status)))
-        runs.append(Run(truncate(o.label, 28), bold=True, color=P.ink))
-        if o.note:
-            runs.append(Run(f"  {truncate(o.note, 34)}", color=P.grey_dark))
-        return runs
+    foot = []
+    if ph.unassigned_note:
+        foot.append(ph.unassigned_note)
+    elif ph.unassigned_bravos:   # zero needs no note; null stays unmentioned
+        foot.append(f"{ph.unassigned_bravos:,} Bravos have no organisation assigned.")
+    foot_h = Inches(0.32) if foot else 0
+    list_h = bottom - y - foot_h - Inches(0.05)
 
-    list_h = bottom - y - Inches(0.35)
     missing_heading = "Missing or partial data"
     if ph.units_missing_data is not None:
         missing_heading += f" ({ph.units_missing_data} with no data)"
-    missing = [org_line(o) for o in ph.missing_data_orgs[:5]]
-    if len(ph.missing_data_orgs) > 5:
-        missing.append([Run(f"+{len(ph.missing_data_orgs) - 5} more", color=P.grey)])
+    missing = [(o.status, o.label, o.note or "") for o in ph.missing_data_orgs]
+    low = [(None, o.label, f"{fmt_pct(o.giver_participation_pct)}*") for o in ph.low_participation_orgs]
+    for o in ph.missing_data_orgs:
+        ctx.notes.append(f"Data exception: {o.label} ({o.level}) — {STATUS_LABEL.get(o.status, '—')}. {o.note or ''}")
+    for o in ph.low_participation_orgs:
+        ctx.notes.append(f"Low participation: {o.label} ({o.level}) — {fmt_pct(o.giver_participation_pct)} (indicative)")
 
     if ctx.is_domain or ph.low_participation_orgs:
         half = Emu(int((lw - Inches(0.25)) / 2))
         _exception_list(slide, ctx, G.margin_x, y, half, list_h, missing_heading, missing)
-        low = [[Run(truncate(o.label, 24), bold=True, color=P.ink),
-                Run(f"  {fmt_pct(o.giver_participation_pct)}*", color=P.grey_dark)]
-               for o in ph.low_participation_orgs[:5]]
         heading = ph.low_participation_threshold_label or "Low participation"
         _exception_list(slide, ctx, G.margin_x + half + Inches(0.25), y, half, list_h, heading, low)
     else:
         _exception_list(slide, ctx, G.margin_x, y, lw, list_h, missing_heading, missing)
 
-    foot = []
-    if ph.unassigned_note:
-        foot.append(ph.unassigned_note)
-    elif ph.unassigned_bravos is not None:
-        foot.append(f"{ph.unassigned_bravos:,} Bravos have no organisation assigned.")
     if foot:
-        note_line(slide, ctx, G.margin_x, bottom - Inches(0.32), lw, Inches(0.32), " ".join(foot))
+        note_line(slide, ctx, G.margin_x, bottom - foot_h, lw, foot_h, " ".join(foot))
 
     # ---------------- right zone: distribution -----------------
     rx = G.margin_x + lw + Inches(0.45)

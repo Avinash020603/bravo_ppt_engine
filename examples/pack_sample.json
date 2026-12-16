@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "audience": "cxo",
+    "period": "Q2 FY26-27",
+    "entity": "Whole company",
+    "months": "July – September 2026",
+    "data_until": "30 Sep 2026",
+    "generated": "7 Oct 2026",
+    "version_note": "Live figures, not a published version.",
+    "ai_note": "Titles and commentary were drafted by an AI model from these figures; every number was checked."
+  },
+  "glance": {
+    "headline": "Recognition reached a record 4,415 Bravos, up 15.0% on last quarter, and more people took part.",
+    "cards": [
+      {"label": "Total Bravos", "value": "4,415", "note": "▲ 15.0% vs Q1 FY26-27"},
+      {"label": "Giver participation", "value": "38.2%", "note": "of employees gave at least one Bravo · ▲ 3.1 pts"},
+      {"label": "Receiver participation", "value": "52.6%", "note": "of employees received at least one Bravo · ▲ 2.4 pts"},
+      {"label": "Culture index", "value": "71", "note": "out of 100 · rising"}
+    ],
+    "counts": {"ok": 4, "close": 3, "off": 2, "none": 1}
+  },
+  "scorecard": [
+    {"measure": "Giver participation", "value": "38.2%", "target": "≥ 40%", "status": "close", "meaning": "Share of employees who gave a Bravo"},
+    {"measure": "Receiver participation", "value": "52.6%", "target": "≥ 50%", "status": "ok", "meaning": "Share of employees who received a Bravo"},
+    {"measure": "Growth in Bravos", "value": "+15.0%", "target": "≥ 5%", "status": "ok", "meaning": "Change in Bravos vs last quarter"},
+    {"measure": "Value Bravos share", "value": "61.4%", "target": "≥ 60%", "status": "ok", "meaning": "Bravos linked to a company value"},
+    {"measure": "Cross-domain Bravos", "value": "38.6%", "target": "≥ 40%", "status": "close", "meaning": "Bravos given to another domain"},
+    {"measure": "Employees missed", "value": "47.4%", "target": "≤ 35%", "status": "off", "meaning": "No Bravo in 3 months · lower is better"},
+    {"measure": "Giver retention", "value": "64.0%", "target": "≥ 70%", "status": "close", "meaning": "Last quarter’s givers who gave again"},
+    {"measure": "Top-10 giver share", "value": "12.9%", "target": "≤ 10%", "status": "off", "meaning": "Given by the 10 most active · lower is better"},
+    {"measure": "Data completeness", "value": "98.7%", "target": "≥ 95%", "status": "ok", "meaning": "Bravos with every required field filled"},
+    {"measure": "Silent units", "value": "6", "target": "—", "status": "none", "meaning": "No Bravo given for 2+ months · lower is better"}
+  ],
+  "momentum": {
+    "title": "Q2 FY26-27 is the highest of 6 quarters on record",
+    "lede": "Bravos per financial quarter · this quarter highlighted (Q1 = April – June)",
+    "chart": {"kind": "column", "categories": ["Q1 FY25-26", "Q2 FY25-26", "Q3 FY25-26", "Q4 FY25-26", "Q1 FY26-27", "Q2 FY26-27"],
+              "series": [{"name": "Bravos", "values": [2910, 3505, 3320, 3610, 3840, 4415]}], "unit": "count", "highlight": [5]},
+    "cards": [
+      {"label": "Rank of this quarter", "value": "1 of 6", "note": "quarters on record (1 = highest)"},
+      {"label": "Same quarter last year", "value": "▲ 26.0%", "note": "vs Q2 FY25-26 (3,505 Bravos)"},
+      {"label": "Strongest month", "value": "Sep 2026", "note": "36.8% of the quarter’s Bravos"}
+    ]
+  },
+  "domains": {
+    "title": "Alpha and Gamma meet most targets; Epsilon needs attention",
+    "columns": ["Givers", "Receivers", "Growth", "Values", "Cross", "Missed", "Retention", "Top-10", "Complete", "Silent"],
+    "rows": [
+      {"label": "Domain Alpha", "cells": [{"value": "44.1%", "status": "ok"}, {"value": "58.0%", "status": "ok"}, {"value": "+18.2%", "status": "ok"}, {"value": "63.0%", "status": "ok"}, {"value": "41.5%", "status": "ok"}, {"value": "39.0%", "status": "close"}, {"value": "71.2%", "status": "ok"}, {"value": "9.1%", "status": "ok"}, {"value": "99.1%", "status": "ok"}, {"value": "0", "status": "none"}], "counts": {"ok": 8, "close": 1, "off": 0, "none": 1}},
+      {"label": "Domain Beta", "cells": [{"value": "35.0%", "status": "close"}, {"value": "49.8%", "status": "close"}, {"value": "+6.0%", "status": "ok"}, {"value": "58.2%", "status": "close"}, {"value": "36.0%", "status": "close"}, {"value": "49.0%", "status": "off"}, {"value": "62.5%", "status": "close"}, {"value": "14.0%", "status": "off"}, {"value": "97.9%", "status": "ok"}, {"value": "2", "status": "none"}], "counts": {"ok": 2, "close": 5, "off": 2, "none": 1}},
+      {"label": "Domain Gamma", "cells": [{"value": "41.3%", "status": "ok"}, {"value": "55.1%", "status": "ok"}, {"value": "+22.4%", "status": "ok"}, {"value": "66.7%", "status": "ok"}, {"value": "44.0%", "status": "ok"}, {"value": "41.0%", "status": "off"}, {"value": "68.0%", "status": "close"}, {"value": "10.8%", "status": "close"}, {"value": "99.4%", "status": "ok"}, {"value": "1", "status": "none"}], "counts": {"ok": 6, "close": 2, "off": 1, "none": 1}},
+      {"label": "Domain Epsilon", "cells": [{"value": "24.9%", "status": "off"}, {"value": "40.2%", "status": "off"}, {"value": "-11.2%", "status": "off"}, {"value": "55.0%", "status": "close"}, {"value": "30.2%", "status": "off"}, {"value": "60.0%", "status": "off"}, {"value": "51.0%", "status": "off"}, {"value": "18.5%", "status": "off"}, {"value": "96.0%", "status": "ok"}, {"value": "3", "status": "none"}], "counts": {"ok": 1, "close": 1, "off": 7, "none": 1}}
+    ]
+  },
+  "participation": {
+    "title": "38.2% of employees gave a Bravo this quarter, up 3.1 points",
+    "lede": "Share of employees who gave and who received at least one Bravo, by domain",
+    "chart": {"kind": "bar", "categories": ["Domain Alpha", "Domain Beta", "Domain Gamma", "Domain Epsilon"],
+              "series": [{"name": "Gave", "values": [44.1, 35.0, 41.3, 24.9]}, {"name": "Received", "values": [58.0, 49.8, 55.1, 40.2]}], "unit": "pct"},
+    "cards": [
+      {"label": "Gave a Bravo", "value": "38.2%", "note": "1,862 of 4,874 employees"},
+      {"label": "Received a Bravo", "value": "52.6%", "note": "2,564 of 4,874 employees"},
+      {"label": "Did not give", "value": "3,012", "note": "employees gave no Bravo this quarter"}
+    ],
+    "caveat": "Approximate: until the full employee list is loaded, headcount counts only employees who appear in Bravo data."
+  },
+  "missed": {
+    "cards": [
+      {"label": "Employees without a Bravo", "value": "47.4%", "note": "2,310 of 4,874 received none in the last 3 months"},
+      {"label": "Silent units", "value": "6", "note": "units gave no Bravo for 2 months or more"},
+      {"label": "Givers who stopped", "value": "412", "note": "gave last quarter, not this quarter · retention 64.0%"}
+    ],
+    "top": ["Domain Epsilon: 60.0% of employees without a Bravo (540 people)", "Domain Beta: 49.0% without a Bravo (610 people)", "Domain Gamma: 41.0% without a Bravo (380 people)"]
+  },
+  "collaboration": {
+    "title": "38.6% of Bravos crossed into another domain",
+    "lede": "Bravos given by each domain: to its own people vs to other domains",
+    "chart": {"kind": "stacked_bar", "categories": ["Domain Alpha", "Domain Beta", "Domain Gamma", "Domain Epsilon"],
+              "series": [{"name": "Own domain", "values": [820, 640, 700, 330]}, {"name": "Other domains", "values": [580, 360, 550, 143]}], "unit": "count"},
+    "cards": [
+      {"label": "Crossed domains", "value": "38.6%", "note": "of Bravos went to another domain"},
+      {"label": "Most outward-looking", "value": "Domain Gamma", "note": "44.0% of its Bravos to other domains"},
+      {"label": "Most inward-looking", "value": "Domain Epsilon", "note": "30.2% of its Bravos to other domains"}
+    ]
+  },
+  "values": {
+    "title": "Customer is Supreme is the most recognised value",
+    "lede": "Bravos for each company value this quarter, largest first",
+    "chart": {"kind": "bar", "categories": ["Customer is Supreme", "Teamwork", "Integrity", "Innovation", "Respect for Individual"],
+              "series": [{"name": "Bravos", "values": [980, 760, 520, 330, 121]}], "unit": "count", "highlight": [0]},
+    "cards": [
+      {"label": "Most recognised value", "value": "Customer is Supreme", "note": "980 Bravos"},
+      {"label": "Least recognised value", "value": "Respect for Individual", "note": "121 Bravos"},
+      {"label": "Bravos tied to a value", "value": "61.4%", "note": "of all Bravos this quarter"}
+    ],
+    "caveat": "A Bravo counts for a value when its badge name matches that value. HR to confirm the badge-to-value list."
+  },
+  "culture": {
+    "index": "71",
+    "parts": [
+      {"name": "Reach", "score": "68", "meaning": "Employees who received a Bravo"},
+      {"name": "Active givers", "score": "62", "meaning": "Employees who gave a Bravo"},
+      {"name": "Spread", "score": "79", "meaning": "How evenly Bravos are shared out"},
+      {"name": "Consistency", "score": "84", "meaning": "How steady the monthly volume is"}
+    ],
+    "cards": [
+      {"label": "Top 10% of people received", "value": "31.4%", "note": "of all Bravos"},
+      {"label": "12-month trend", "value": "Up", "note": "▲ 4% a month on average"}
+    ],
+    "chart": {"kind": "line", "categories": ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+              "series": [{"name": "Culture index", "values": [58, 60, 61, 63, 62, 64, 66, 65, 67, 69, 70, 71]}], "unit": "score"}
+  },
+  "attention": [
+    "Domain Epsilon: Bravos given fell 11.2% on last quarter.",
+    "47.4% of employees received no Bravo in the last 3 months.",
+    "6 units gave no Bravo for 2 months or more.",
+    "The 10 most active givers made 12.9% of Bravos given."
+  ],
+  "wins": [
+    "Highest quarterly total on record: 4,415 Bravos.",
+    "Unique givers rose 9.4% to 1,862.",
+    "Data completeness held at 98.7%."
+  ],
+  "actions": [
+    "Ask Domain Epsilon leadership to restart giving: Bravos given fell 11.2% on last quarter.",
+    "Run a recognition push in the 6 silent units, owned by their unit heads.",
+    "HR to confirm the badge-to-value list so value figures can be relied on."
+  ],
+  "terms": [
+    {"term": "Bravo", "meaning": "One recognition, from a giver to a recipient"},
+    {"term": "Quarter", "meaning": "Financial quarter: Q1 = April – June, Q2 = July – September, Q3 = October – December, Q4 = January – March"},
+    {"term": "Given / received", "meaning": "Counted by the giver’s or the recipient’s organisation at the time of the Bravo"},
+    {"term": "Participation", "meaning": "People who gave (or received) at least one Bravo ÷ employees on record"},
+    {"term": "Value Bravo", "meaning": "A Bravo whose badge matches one of the five company values"},
+    {"term": "Culture index", "meaning": "30% reach + 30% active givers + 20% spread + 20% consistency, each 0 – 100"},
+    {"term": "Silent unit", "meaning": "A unit expected to give Bravos that gave none for 2 months or more"},
+    {"term": "Status", "meaning": "On target = met · Close = within the agreed margin · Off target = further away · No target = not set"}
+  ],
+  "data_note": "Headcount is approximate until the full employee list is loaded. Identical rows from the historical Excel are counted, as agreed with HR."
+}

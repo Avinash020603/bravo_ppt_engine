@@ -7,7 +7,7 @@ supplied values; no causal or evaluative claims are generated.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 from app.schemas.request import PresentationRequest
@@ -58,6 +58,9 @@ def plan_deck(payload: PresentationRequest) -> DeckPlan:
     profile = cxo_profile if payload.presentation.audience == "cxo" else domain_head_profile
     kinds = main_deck_kinds(payload.presentation.slide_count)
     slides = [profile.spec_for(kind, payload) for kind in kinds]
+    given = payload.narrative.slide_titles
+    if given is not None:   # upstream takeaway titles replace the engine's own, slide by slide
+        slides = [replace(s, title=getattr(given, s.kind, None) or s.title) for s in slides]
 
     if payload.presentation.include_appendix:
         if len(payload.organisation_scorecard.rows) > MAX_SCORECARD_ROWS:

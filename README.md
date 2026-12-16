@@ -27,6 +27,11 @@ It produces two nine-slide decks from the same design system:
 - show employee names
 - call any external service (no LLM, slide API, analytics or cloud storage)
 
+Wording may be drafted upstream: since schema 1.1 the payload can carry `narrative.slide_titles` (optional takeaway
+titles per slide, max 90 characters), which replace the engine's own titles. The BRAVO portal fills these and the
+narrative statements with AI-drafted text that it has already checked against its own figures; the engine itself
+still makes no outbound calls.
+
 ## Folder separation
 
 The engine is a **sibling** of the web application. It is not inside it:
@@ -37,8 +42,9 @@ D:\
 └── bravo-ppt-engine\       ← this project
 ```
 
-It has its own virtual environment, dependencies, configuration, tests and Dockerfile. Nothing in
-the web app references it, and it references nothing in the web app.
+It has its own virtual environment, dependencies, configuration, tests and Dockerfile, and it
+imports nothing from the web app. The portal reaches it only over HTTP (see "Connection to the
+BRAVO portal" below).
 
 ## Project layout
 
@@ -205,12 +211,35 @@ in `examples/`. Key rules:
 - Named-person appendices, forecasts and a local narrative model are out of scope for v1.
 - Visual QA runs through PowerPoint on Windows. LibreOffice is not required or used.
 
-## Future integration (not part of this milestone)
+## Connection to the BRAVO portal
 
-1. The BRAVO backend authenticates and authorises the user.
-2. The backend builds the scoped report payload from its existing report service, following
-   this contract.
-3. The backend calls `POST /api/v1/presentations/generate` over a private, authenticated
-   connection and streams the `.pptx` to the user.
-4. Optionally, a local narrative model plugs into `app/planning/` to propose titles and
-   commentary, with deterministic rendering and evidence checks unchanged.
+The portal calls this engine as a separate service. The engine code never lives inside the web app.
+
+1. A user on **Reports → Quarterly reports** chooses **Download → PowerPoint deck**. The option
+   only appears when the backend has `PPT_ENGINE_URL` set.
+2. The backend (`GET /api/v1/reports/quarterly.pptx?period=2026-Q2[&domain_id=]`) applies the
+   normal `reports.view` permission and domain scoping. Company scope produces the CXO deck; a
+   domain produces the Domain Head deck.
+3. `bravo-backend/app/services/ppt_export.py` builds the contract-1.0.0 payload from the quarterly
+   report service (same figures as the on-screen report) and adds collaboration, concentration,
+   completeness and upload-status figures. It never includes names, Emp IDs or messages. It sends
+   discussion points rather than invented actions.
+4. The backend posts the payload to this engine with `X-Engine-API-Key`, streams the `.pptx`
+   back to the browser, and records the download in the report access log.
+
+To enable it:
+
+```text
+# bravo-ppt-engine/.env
+ENGINE_ENV=production
+ENGINE_API_KEY=<long random secret>
+
+# bravo-backend/.env
+PPT_ENGINE_URL=http://127.0.0.1:8085
+PPT_ENGINE_API_KEY=<same secret>
+```
+
+Start the engine (`python -m app`), then restart the backend.
+
+Possible future step: a local narrative model could plug into `app/planning/` to propose titles
+and commentary, with deterministic rendering and evidence checks unchanged.

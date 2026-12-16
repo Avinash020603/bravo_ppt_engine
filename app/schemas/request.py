@@ -406,7 +406,23 @@ class Action(Statement):
     timeframe: Annotated[str, Field(max_length=40)] | None = None
 
 
+SlideTitle = Annotated[str, Field(min_length=1, max_length=90)]
+
+
+class SlideTitles(StrictModel):
+    """Optional takeaway titles written upstream (schema 1.1). A missing title keeps the engine's own."""
+    snapshot: SlideTitle | None = None
+    momentum: SlideTitle | None = None
+    scorecard: SlideTitle | None = None
+    collaboration: SlideTitle | None = None
+    participation: SlideTitle | None = None
+    values: SlideTitle | None = None
+    programme_health: SlideTitle | None = None
+    actions: SlideTitle | None = None
+
+
 class Narrative(StrictModel):
+    slide_titles: SlideTitles | None = None
     executive_summary: Statement | None = None
     achievements: list[Statement] = Field(default_factory=list, max_length=3)
     concerns: list[Concern] = Field(default_factory=list, max_length=3)
